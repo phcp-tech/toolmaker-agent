@@ -17,8 +17,9 @@
   - [4.3. Configure an LLM provider](#43-configure-an-llm-provider)
   - [4.4. (Optional) Configure embeddings for semantic search](#44-optional-configure-embeddings-for-semantic-search)
   - [4.5. MCP Server](#45-mcp-server)
-  - [4.6. Start using it](#46-start-using-it)
-  - [4.7. Semantic Search](#47-semantic-search)
+  - [4.6. Install skills](#46-install-skills)
+  - [4.7. Start using it](#47-start-using-it)
+  - [4.8. Semantic Search](#48-semantic-search)
 - [5. Three Ways to Manage Your Data](#5-three-ways-to-manage-your-data)
   - [5.1. Manual — the web UI](#51-manual--the-web-ui)
   - [5.2. LLM Chat — propose, confirm, done](#52-llm-chat--propose-confirm-done)
@@ -59,7 +60,7 @@ This is also why the data model itself follows the standard software engineering
 
   <sub>Note: `usecase-beta` is too new (shipped Sept 2026 with v12.0.0) for LLMs to have seen it — chat/MCP-generated use case diagrams often mix in PlantUML-style syntax errors. Writing/reviewing the script by hand in the UI is recommended.</sub>
 
-- **LLM chat agent** backed by [trpc-agent-go](https://github.com/trpc-group/trpc-agent-go), letting you talk a Product/Feature/Requirement/Testcase/Defect/UML diagram into existence instead of filling out a form:
+- **LLM chat agent** backed by [CloudWeGo Eino](https://github.com/cloudwego/eino), letting you talk a Product/Feature/Requirement/Testcase/Defect/UML diagram into existence instead of filling out a form:
   - A propose-confirm tool-calling flow for every write, so the model never mutates data without a human in the loop.
   - Persisted, per-conversation history, automatically **summarized** once it grows past a threshold.
   - Pluggable multi-provider configuration — OpenAI, Anthropic, Gemini, DeepSeek, Ollama, LM Studio, Hunyuan, Moonshot AI.
@@ -130,13 +131,34 @@ Register the server with an MCP-aware client (For other Code Agents, please conf
       url: http://127.0.0.1:28080/agtapi/v2/mcp
   ```
 
-### 4.6. Start using it
+### 4.6. Install skills
+
+[toolmaker-skills](https://github.com/phcp-tech/toolmaker-skills) is the companion skill package. It teaches a coding agent how to use Toolmaker Agent correctly over MCP: OIDs, enum values, revision locking, delete rules, content templates and common procedures, such as logging a defect for a failed test case. It needs Toolmaker Agent v0.1.6 or later.
+
+- **Claude Code**:
+  ```
+  claude plugin marketplace add phcp-tech/toolmaker-skills
+  claude plugin install toolmaker-skills@toolmaker
+  ```
+- **Codex**:
+  ```
+  codex plugin marketplace add phcp-tech/toolmaker-skills
+  codex plugin add toolmaker-skills@toolmaker
+  ```
+- **Other agents** (through [skills.sh](https://skills.sh)):
+  ```
+  npx skills add phcp-tech/toolmaker-skills
+  ```
+
+The Claude Code and Codex plugins register the MCP server for you. If you registered it by hand before, remove that entry so the tools are not listed twice. skills.sh installs the skills only; register the MCP server as in 4.5. For install folders and updates, see the [toolmaker-skills README](https://github.com/phcp-tech/toolmaker-skills).
+
+### 4.7. Start using it
 
 1. Create a **Product**.
 2. Add **Features** and **Requirements** under it — manually, via chat, or via MCP.
 3. Open **System Design** and add a **UML** diagram for one of the 4+1 views.
 
-### 4.7. Semantic Search
+### 4.8. Semantic Search
 
 Three ways to reach the same underlying vector index, each scoped differently:
 
@@ -208,8 +230,8 @@ The current version is the Free Edition, which supports only individual use on a
 | common-library-golang |https://github.com/phcp-tech/common-library-golang | 
 | HTTP framework | [Gin](https://github.com/gin-gonic/gin) |
 | Database | SQLite via [dbsqlx](https://github.com/vinovest/sqlx) (raw SQL, no ORM); schema applied from `config/schema_sqlite.sql` |
-| Agent/LLM orchestration | [trpc-agent-go](https://github.com/trpc-group/trpc-agent-go) |
-| RAG / vector search | `trpc-agent-go`'s `knowledge/embedder` (OpenAI-compatible embeddings, incl. DashScope) + `knowledge/vectorstore/inmemory` |
+| Agent/LLM orchestration | [CloudWeGo Eino](https://github.com/cloudwego/eino) |
+| RAG / vector search | [eino-ext](https://github.com/cloudwego/eino-ext)'s `embedding/openai` (OpenAI-compatible embeddings, incl. DashScope) + in-house in-memory cosine-similarity search |
 | MCP | Official [modelcontextprotocol/go-sdk](https://github.com/modelcontextprotocol/go-sdk), Streamable HTTP transport |
 | Auth/policy | [Casbin](https://github.com/apache/casbin) |
 | CLI | [Cobra](https://github.com/spf13/cobra) |
