@@ -17,8 +17,9 @@
   - [4.3. 配置 LLM 供应商](#43-配置-llm-供应商)
   - [4.4. （可选）配置向量化服务以启用语义检索](#44-可选配置向量化服务以启用语义检索)
   - [4.5. MCP 服务端](#45-mcp-服务端)
-  - [4.6. 开始使用](#46-开始使用)
-  - [4.7. 语义检索](#47-语义检索)
+  - [4.6. 安装技能（Skills）](#46-安装技能skills)
+  - [4.7. 开始使用](#47-开始使用)
+  - [4.8. 语义检索](#48-语义检索)
 - [5. 三种管理数据的方式](#5-三种管理数据的方式)
   - [5.1. 手动操作——网页 UI](#51-手动操作网页-ui)
   - [5.2. LLM 对话——提议、确认、完成](#52-llm-对话提议确认完成)
@@ -60,7 +61,7 @@ Toolmaker Agent 是一个 Agentic AI SDLC 平台——人类与智能体基于�
 
   <sub>注：`usecase-beta` 太新（2026-09 才随 v12.0.0 发布），LLM 尚未见过这套语法，对话/MCP 生成的用例图常混入 PlantUML 式错误写法，建议手动在 UI 中编写/校对。</sub>
 
-- **LLM 对话智能体**，由 [trpc-agent-go](https://github.com/trpc-group/trpc-agent-go) 驱动，让你可以用"聊"的方式生成一个产品/特性/需求/测试用例/缺陷/UML 图，而不必去填表单：
+- **LLM 对话智能体**，由 [CloudWeGo Eino](https://github.com/cloudwego/eino) 驱动，让你可以用"聊"的方式生成一个产品/特性/需求/测试用例/缺陷/UML 图，而不必去填表单：
   - 每次写操作都走提议-确认工具调用流程，模型永远不会在没有人工介入的情况下修改数据。
   - 持久化、按会话保存的历史记录，一旦超过阈值会自动**摘要**。
   - 可插拔的多供应商配置——OpenAI、Anthropic、Gemini、DeepSeek、Ollama、LM Studio、混元（Hunyuan）、Moonshot AI。
@@ -130,14 +131,35 @@ Toolmaker Agent 以六份预编译、自包含的二进制文件发布——每�
       url: http://127.0.0.1:28080/agtapi/v2/mcp
 ```
 
-### 4.6. 开始使用
+### 4.6. 安装技能（Skills）
+
+[toolmaker-skills](https://github.com/phcp-tech/toolmaker-skills) 是配套的技能包。它教编码智能体通过 MCP 正确使用 Toolmaker Agent：OID、枚举值、版本锁、删除规则、内容模板，以及常用操作流程（例如为失败的测试用例记录缺陷）。技能包需要 Toolmaker Agent v0.1.6 或更高版本。
+
+- **Claude Code**：
+```
+  claude plugin marketplace add phcp-tech/toolmaker-skills
+  claude plugin install toolmaker-skills@toolmaker
+```
+- **Codex**：
+```
+  codex plugin marketplace add phcp-tech/toolmaker-skills
+  codex plugin add toolmaker-skills@toolmaker
+```
+- **其他代码助手**（通过 [skills.sh](https://skills.sh)）：
+```
+  npx skills add phcp-tech/toolmaker-skills
+```
+
+Claude Code 和 Codex 插件会自动注册 MCP 服务。如果之前已手动注册过，请先删除手动注册的那一条，避免工具重复。skills.sh 只安装技能，MCP 服务仍需按 4.5 节手动注册。安装目录和更新方法见 [toolmaker-skills 的 README](https://github.com/phcp-tech/toolmaker-skills/blob/main/README.zh.md)。
+
+### 4.7. 开始使用
 
 1. 创建一个 **Product**。
 2. 在它下面新建 **Feature** 和 **Requirement**——手动操作、用对话、或者用 MCP。
 3. 打开**系统设计**，给某个 4+1 视图新建一张 **UML** 图。
 
 
-### 4.7. 语义检索
+### 4.8. 语义检索
 
 有三种方式可以访问同一个底层向量索引，各自的检索范围不同：
 
@@ -210,8 +232,8 @@ Claude Code 会按名称解析出这个 Feature，调用工具，带上它从这
 | 公共库 common-library-golang |https://github.com/phcp-tech/common-library-golang | 
 | HTTP 框架 | [Gin](https://github.com/gin-gonic/gin) |
 | 数据库 | 通过 [dbsqlx](https://github.com/vinovest/sqlx) 使用 SQLite（原生 SQL，无 ORM）；schema 定义在 `config/schema_sqlite.sql` 中并据此建库 |
-| Agent/LLM 编排 | [trpc-agent-go](https://github.com/trpc-group/trpc-agent-go) |
-| RAG / 向量检索 | `trpc-agent-go` 的 `knowledge/embedder`（兼容 OpenAI 协议的 embedding，包括 DashScope）+ `knowledge/vectorstore/inmemory` |
+| Agent/LLM 编排 | [CloudWeGo Eino](https://github.com/cloudwego/eino) |
+| RAG / 向量检索 | [eino-ext](https://github.com/cloudwego/eino-ext) 的 `embedding/openai`（兼容 OpenAI 协议的 embedding，包括 DashScope）+ 自研内存余弦相似度检索 |
 | MCP | 官方 [modelcontextprotocol/go-sdk](https://github.com/modelcontextprotocol/go-sdk)，Streamable HTTP transport |
 | 鉴权/策略 | [Casbin](https://github.com/apache/casbin) |
 | CLI | [Cobra](https://github.com/spf13/cobra) |
