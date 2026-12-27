@@ -14,12 +14,12 @@
 - [4. 安装与配置](#4-安装与配置)
   - [4.1. 下载](#41-下载)
   - [4.2. 安装与启动](#42-安装与启动)
-  - [4.3. 配置 LLM 供应商](#43-配置-llm-供应商)
-  - [4.4. （可选）配置向量化服务以启用语义检索](#44-可选配置向量化服务以启用语义检索)
+  - [4.3. 配置 LLM 提供商](#43-配置-llm-提供商)
+  - [4.4. （可选）配置向量化服务以启用语义搜索](#44-可选配置向量化服务以启用语义搜索)
   - [4.5. MCP 服务端](#45-mcp-服务端)
   - [4.6. 安装技能（Skills）](#46-安装技能skills)
   - [4.7. 开始使用](#47-开始使用)
-  - [4.8. 语义检索](#48-语义检索)
+  - [4.8. 语义搜索](#48-语义搜索)
 - [5. 三种管理数据的方式](#5-三种管理数据的方式)
   - [5.1. 手动操作——网页 UI](#51-手动操作网页-ui)
   - [5.2. LLM 对话——提议、确认、完成](#52-llm-对话提议确认完成)
@@ -37,39 +37,39 @@ Toolmaker Agent 是一个 Agentic AI SDLC 平台——人类与智能体基于�
 
 ## 2. 解决的问题
 
-当下的编码智能体（Code Agent）和 Skills 类工作流，产出的大多是自由格式的 Markdown 文档——这里一份 spec，那里一份 plan，另一个角落再来一份 ADR——散落在项目里各种临时的目录结构下，彼此之间没有任何 schema 关联，除了 grep 之外也没有办法查询"跟 X 相关的所有需求有哪些"。Toolmaker Agent 给这些产出提供了一个真正能落地的地方——带修订版本、父子关系和语义检索的、类型化的 Product/Feature/Requirement/Testcase/Defect/UML 记录，每一条都有稳定的 OID 可以定位，而不是又一份丢进 docs 目录、跟其他一切都毫无关联的 Markdown 文件。
+当下的编码智能体（Code Agent）和 Skills 类工作流，产出的大多是自由格式的 Markdown 文档——这里一份 spec，那里一份 plan，另一个角落再来一份 ADR——散落在项目里各种临时的目录结构下，彼此之间没有任何 schema 关联，除了 grep 之外也没有办法查询"跟 X 相关的所有需求有哪些"。Toolmaker Agent 给这些产出提供了一个真正能落地的地方——带修订号、父子关系和语义搜索的、类型化的 Product/Feature/Requirement/Testcase/Defect/UML 记录，每一条都有稳定的 OID 可以定位，而不是又一份丢进 docs 目录、跟其他一切都毫无关联的 Markdown 文件。
 
 这也是这份数据模型本身遵循软件工程标准开发流程来设计的原因——从 Product 到 Feature、到 Requirement、再到 UML/系统设计，对应的正是产品定义、特性拆解、需求梳理、架构设计这几个经典阶段，而且这个流程还会持续向后延伸。每个阶段的产出物都以格式化（类型化）的数据保存下来，而不是散落的自由文本——这样才能在团队成员之间、以及不同的智能体之间可靠地共享和复用，而不是变成某一次对话或者某个编码智能体运行结束之后就没人看得懂的私有产出。
 
 ## 3. 核心特性
 
-- **Product / Feature / Requirement / Testcase / Defect / UML 的 CRUD**，均带有 OID、修订版本和乐观并发控制（optimistic concurrency）。
+- **Product / Feature / Requirement / Testcase / Defect / UML 的 CRUD**，均带有 OID、修订号和乐观并发控制（optimistic concurrency）。
 
 - **4+1 系统设计视图**以 [Mermaid](https://mermaid.js.org/) 图渲染。任意一张图都可以导出为 **PNG 或 SVG** 图片。支持以下 7 种图类型：
 
   | 图类型 | Mermaid 语法关键字 | 语法文档 |
   |---|---|---|
-  | 用例图 | `usecase-beta` | [Use Case Diagram](https://mermaid.ai/open-source/syntax/usecase.html) |
-  | 类图 | `classDiagram` | [Class Diagram](https://mermaid.ai/open-source/syntax/classDiagram.html) |
-  | 架构图 | `architecture-beta` | [Architecture Diagram](https://mermaid.ai/open-source/syntax/architecture.html) |
-  | 流程图 | `flowchart` | [Flowchart](https://mermaid.ai/open-source/syntax/flowchart.html) |
-  | 顺序图 | `sequenceDiagram` | [Sequence Diagram](https://mermaid.ai/open-source/syntax/sequenceDiagram.html) |
-  | 状态图 | `stateDiagram-v2` | [State Diagram](https://mermaid.ai/open-source/syntax/stateDiagram.html) |
-  | ER 图 | `erDiagram` | [Entity Relationship Diagram](https://mermaid.ai/open-source/syntax/entityRelationshipDiagram.html) |
+  | 用例图 | `usecase` | [Use Case Diagram](https://mermaid.js.org/syntax/usecase.html) |
+  | 类图 | `classDiagram` | [Class Diagram](https://mermaid.js.org/syntax/classDiagram.html) |
+  | 架构图 | `architecture` | [Architecture Diagram](https://mermaid.js.org/syntax/architecture.html) |
+  | 流程图 | `flowchart` | [Flowchart](https://mermaid.js.org/syntax/flowchart.html) |
+  | 顺序图 | `sequenceDiagram` | [Sequence Diagram](https://mermaid.js.org/syntax/sequenceDiagram.html) |
+  | 状态图 | `stateDiagram` | [State Diagram](https://mermaid.js.org/syntax/stateDiagram.html) |
+  | ER 图 | `erDiagram` | [Entity Relationship Diagram](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) |
 
-  用例图和架构图使用的是 Mermaid 的 `-beta` 语法，尚未定稿，未来版本可能变化。
+  图表使用 Mermaid 13 渲染，上表是它的标准关键字。使用旧关键字的已有脚本仍然可用。
 
-  <sub>注：`usecase-beta` 太新（2026-09 才随 v12.0.0 发布），LLM 尚未见过这套语法，对话/MCP 生成的用例图常混入 PlantUML 式错误写法，建议手动在 UI 中编写/校对。</sub>
+  <sub>注：`usecase` 太新（2026-09 才发布），LLM 尚未见过这套语法，生成的用例图常混入 PlantUML 式错误写法，请在 UI 中校对。使用代码助手时，可以安装第三方的 [mermaid-skill](https://github.com/WH-2099/mermaid-skill)，它包含完整的 Mermaid 13 语法。</sub>
 
 - **LLM 对话智能体**，由 [CloudWeGo Eino](https://github.com/cloudwego/eino) 驱动，让你可以用"聊"的方式生成一个产品/特性/需求/测试用例/缺陷/UML 图，而不必去填表单：
   - 每次写操作都走提议-确认工具调用流程，模型永远不会在没有人工介入的情况下修改数据。
   - 持久化、按会话保存的历史记录，一旦超过阈值会自动**摘要**。
-  - 可插拔的多供应商配置——OpenAI、Anthropic、Gemini、DeepSeek、Ollama、LM Studio、混元（Hunyuan）、Moonshot AI。
+  - 可插拔的多提供商配置——OpenAI、Anthropic、Gemini、DeepSeek、Ollama、LM Studio、混元（Hunyuan）、Moonshot AI。
   - SSE 流式响应。
 
 - **MCP 服务端**——使用官方的 [MCP SDK](https://github.com/modelcontextprotocol/go-sdk) 实现，以 Streamable HTTP transport 暴露 48 个工具，让 Claude Code/Codex/DeepSeek Harness 这样的编码智能体可以直接在终端里管理同一份数据——不需要确认这一步。
 
-- **RAG / 语义检索**——页头的全局搜索框（默认搜索整个组织下的所有产品），以及一个对话智能体和 MCP 客户端都能用的语义搜索工具，可以按*语义*（"查找和 X 相似的需求"）而不仅仅是精确关键词/OID 匹配来查找实体。每次创建/更新都会异步重新生成该实体内容的向量。
+- **RAG / 语义搜索**——页头的全局搜索框（默认搜索整个组织下的所有产品），以及一个对话智能体和 MCP 客户端都能用的语义搜索工具，可以按*语义*（"查找和 X 相似的需求"）而不仅仅是精确关键词/OID 匹配来查找实体。每次创建/更新都会异步重新生成该实体内容的向量。
 
 ## 4. 安装与配置
 
@@ -99,15 +99,15 @@ Toolmaker Agent 以六份预编译、自包含的二进制文件发布——每�
 
 首次启动会自动建好 SQLite 数据库（不需要手工执行任何建表步骤），默认监听 `http://localhost:28080`。
 
-### 4.3. 配置 LLM 供应商
+### 4.3. 配置 LLM 提供商
 
-打开 `http://localhost:28080`，进入**设置 → LLM**。新增一条供应商配置——从内置选项（OpenAI、Anthropic、Gemini、DeepSeek、Ollama、LM Studio、混元、Moonshot AI、Qwen、GLM、MiniMax）里选一个，或者选 **自定义（兼容 OpenAI）** 来接入其他任何遵循 OpenAI 协议的服务——填入模型名和相应凭证，保存并设为启用，这一步是对话智能体和所有工具调用功能能正常工作的前提。
+打开 `http://localhost:28080`，进入**设置 → LLM**。新增一条提供商配置——从内置选项（OpenAI、Anthropic、Gemini、DeepSeek、Ollama、LM Studio、混元、Moonshot AI、Qwen、GLM、MiniMax）里选一个，或者选 **自定义（兼容 OpenAI）** 来接入其他任何遵循 OpenAI 协议的服务——填入模型名和相应凭证，保存并设为启用，这一步是对话智能体和所有工具调用功能能正常工作的前提。
 
 如果不想依赖任何云端服务、希望模型完全跑在本机——选 **Ollama** 或 **LM Studio** 即可：两者都是本地运行的模型服务器，不需要 API Key，按各自文档在本机装好、跑起来之后，把 Base URL 指向本机地址就行（Ollama 默认是 `http://localhost:11434`，LM Studio 默认是 `http://localhost:1234/v1`）。这意味着聊天、工具调用、MCP 这些功能都可以完全离线运行，不需要把任何数据发到公网上的第三方服务。
 
-### 4.4. （可选）配置向量化服务以启用语义检索
+### 4.4. （可选）配置向量化服务以启用语义搜索
 
-如果还想启用 RAG/语义检索，去**设置 → Embedding**，配置一个向量化供应商（兼容 OpenAI 协议，目前支持 OpenAI、Gemini、Qwen、GLM、Ollama、LM Studio）。这是跟上面 LLM 配置完全独立的另一项设置。跳过这一步不会影响其他任何功能——Product/Feature/Requirement/Testcase/Defect/UML 的 CRUD、对话、MCP 全部照常可用，只是语义检索这一项用不了。
+如果还想启用 RAG/语义搜索，去**设置 → 向量化模型**，配置一个向量化提供商（兼容 OpenAI 协议，目前支持 OpenAI、Gemini、Qwen、GLM、Ollama、LM Studio）。这是跟上面 LLM 配置完全独立的另一项设置。跳过这一步不会影响其他任何功能——Product/Feature/Requirement/Testcase/Defect/UML 的 CRUD、对话、MCP 全部照常可用，只是语义搜索这一项用不了。
 
 ### 4.5. MCP 服务端
 
@@ -133,7 +133,7 @@ Toolmaker Agent 以六份预编译、自包含的二进制文件发布——每�
 
 ### 4.6. 安装技能（Skills）
 
-[toolmaker-skills](https://github.com/phcp-tech/toolmaker-skills) 是配套的技能包。它教编码智能体通过 MCP 正确使用 Toolmaker Agent：OID、枚举值、版本锁、删除规则、内容模板，以及常用操作流程（例如为失败的测试用例记录缺陷）。技能包需要 Toolmaker Agent v0.1.6 或更高版本。
+[toolmaker-skills](https://github.com/phcp-tech/toolmaker-skills) 是配套的技能包。它教编码智能体通过 MCP 正确使用 Toolmaker Agent：OID、枚举值、版本锁、删除规则、内容模板，以及常用操作流程（例如为失败的测试用例记录缺陷）。技能包需要 Toolmaker Agent v0.1.7 或更高版本。
 
 - **Claude Code**：
 ```
@@ -159,7 +159,7 @@ Claude Code 和 Codex 插件会自动注册 MCP 服务。如果之前已手动�
 3. 打开**系统设计**，给某个 4+1 视图新建一张 **UML** 图。
 
 
-### 4.8. 语义检索
+### 4.8. 语义搜索
 
 有三种方式可以访问同一个底层向量索引，各自的检索范围不同：
 
@@ -179,7 +179,7 @@ Toolmaker Agent 里的每一个实体——Product、Feature、Requirement、Tes
 
 普通的表单和详情面板：点击"+ 创建"、在字段里输入、点保存。全程没有任何 AI 参与——这是其余每一种模式都建立在其上的基础 CRUD 体验。
 
-下面这段录屏创建了一个带正文内容的 Product、一个 Feature、两条 Requirement（并删除其中一条）、一张位于 Process 视图下的真实 UML 时序图，最后以一次语义检索收尾，直接跳转到匹配的 Feature。
+下面这段录屏创建了一个带正文内容的 Product、一个 Feature、两条 Requirement（并删除其中一条）、一张位于 Process 视图下的真实 UML 时序图，最后以一次语义搜索收尾，直接跳转到匹配的 Feature。
 
 ![手动 CRUD 演示](docs/images/manual-crud-demo.gif)
 
@@ -242,7 +242,7 @@ Claude Code 会按名称解析出这个 Feature，调用工具，带上它从这
 | 前端状态管理 |[TanStack Query](https://tanstack.com/query) v5 |
 | 前端路由 | react-router-dom v7 |
 | 样式 | Tailwind CSS |
-| 图表 | [Mermaid](https://mermaid.js.org/)（部分高级图表类型还用到 Cytoscape、KaTeX） |
+| 图表 | [Mermaid](https://mermaid.js.org/) |
 
 ## 8. 联系我们
 
