@@ -48,17 +48,17 @@ This is also why the data model itself follows the standard software engineering
 
   | Diagram type | Mermaid syntax keyword | Syntax docs |
   |---|---|---|
-  | Use Case Diagram | `usecase-beta` | [Use Case Diagram](https://mermaid.ai/open-source/syntax/usecase.html) |
-  | Class Diagram | `classDiagram` | [Class Diagram](https://mermaid.ai/open-source/syntax/classDiagram.html) |
-  | Architecture Diagram | `architecture-beta` | [Architecture Diagram](https://mermaid.ai/open-source/syntax/architecture.html) |
-  | Flowchart | `flowchart` | [Flowchart](https://mermaid.ai/open-source/syntax/flowchart.html) |
-  | Sequence Diagram | `sequenceDiagram` | [Sequence Diagram](https://mermaid.ai/open-source/syntax/sequenceDiagram.html) |
-  | State Diagram | `stateDiagram-v2` | [State Diagram](https://mermaid.ai/open-source/syntax/stateDiagram.html) |
-  | ER Diagram | `erDiagram` | [Entity Relationship Diagram](https://mermaid.ai/open-source/syntax/entityRelationshipDiagram.html) |
+  | Use Case Diagram | `usecase` | [Use Case Diagram](https://mermaid.js.org/syntax/usecase.html) |
+  | Class Diagram | `classDiagram` | [Class Diagram](https://mermaid.js.org/syntax/classDiagram.html) |
+  | Architecture Diagram | `architecture` | [Architecture Diagram](https://mermaid.js.org/syntax/architecture.html) |
+  | Flowchart | `flowchart` | [Flowchart](https://mermaid.js.org/syntax/flowchart.html) |
+  | Sequence Diagram | `sequenceDiagram` | [Sequence Diagram](https://mermaid.js.org/syntax/sequenceDiagram.html) |
+  | State Diagram | `stateDiagram` | [State Diagram](https://mermaid.js.org/syntax/stateDiagram.html) |
+  | ER Diagram | `erDiagram` | [Entity Relationship Diagram](https://mermaid.js.org/syntax/entityRelationshipDiagram.html) |
 
-  Use Case and Architecture diagrams use Mermaid's `-beta` syntax, which isn't finalized yet and may change in a future release.
+  Diagrams are rendered with Mermaid 13, and the keywords above are its standard names. Existing scripts that use the older names still work.
 
-  <sub>Note: `usecase-beta` is too new (shipped Sept 2026 with v12.0.0) for LLMs to have seen it — chat/MCP-generated use case diagrams often mix in PlantUML-style syntax errors. Writing/reviewing the script by hand in the UI is recommended.</sub>
+  <sub>Note: `usecase` is too new (shipped Sept 2026) for LLMs to have seen it — generated use case diagrams often mix in PlantUML-style syntax errors. Check them in the UI. For a coding agent, the [mermaid-skill](https://github.com/WH-2099/mermaid-skill) (third party) adds the full Mermaid 13 syntax.</sub>
 
 - **LLM chat agent** backed by [CloudWeGo Eino](https://github.com/cloudwego/eino), letting you talk a Product/Feature/Requirement/Testcase/Defect/UML diagram into existence instead of filling out a form:
   - A propose-confirm tool-calling flow for every write, so the model never mutates data without a human in the loop.
@@ -133,7 +133,7 @@ Register the server with an MCP-aware client (For other Code Agents, please conf
 
 ### 4.6. Install skills
 
-[toolmaker-skills](https://github.com/phcp-tech/toolmaker-skills) is the companion skill package. It teaches a coding agent how to use Toolmaker Agent correctly over MCP: OIDs, enum values, revision locking, delete rules, content templates and common procedures, such as logging a defect for a failed test case. It needs Toolmaker Agent v0.1.6 or later.
+[toolmaker-skills](https://github.com/phcp-tech/toolmaker-skills) is the companion skill package. It teaches a coding agent how to use Toolmaker Agent correctly over MCP: OIDs, enum values, revision locking, delete rules, content templates and common procedures, such as logging a defect for a failed test case. It needs Toolmaker Agent v0.1.7 or later.
 
 - **Claude Code**:
   ```
@@ -240,7 +240,7 @@ The current version is the Free Edition, which supports only individual use on a
 | Frontend state | [TanStack Query](https://tanstack.com/query) v5 |
 | Frontend routing | react-router-dom v7 |
 | Styling | Tailwind CSS |
-| Diagrams | [Mermaid](https://mermaid.js.org/) (+ Cytoscape, KaTeX for advanced diagram types) |
+| Diagrams | [Mermaid](https://mermaid.js.org/) |
 
 ## 8. Contact US
 
